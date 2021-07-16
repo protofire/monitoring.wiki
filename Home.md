@@ -45,12 +45,6 @@
 # Protofire monitoring solution
 ## Key concepts
 
-For Protofire infrastructure it became obvious that using cloud-native monitoring tools is pointless when it comes to cross-cloud workload - it is more expensive, difficult to manage and poorly documented solution, and it also becomes as decentralized as the blockchain nodes themselves, while logging and monitoring systems should remain centralized to simplify the management of “digital forest” you own.
- 
-Since every covered blockchain has its own way of displaying the required metrics (such as block number, etc.) we need a transformation tool that can ingest from many different sources and standardize the output. Taking into account all the requirements above we decided to use the following stack of tools: Telegraf agent as a metrics gathering tool, InfluxDB as a storage for time-series data and Grafana as a visualization and alerting tool. This combination of tools allowed our solution to be cloud-agnostic and pretty simple in terms of configuration.
-
-For now we have four projects fully covered by our monitoring solution.
-
 The easiest way to start building the same monitoring solution is to download the latest version of [Grafana](https://grafana.com/grafana/download) and [InfluxDB](https://portal.influxdata.com/downloads).
 
 The requirements for our database was to handle less 750,000 field writes per second and less than 100 moderate queries per second. According to [hardware sizing guidelines](https://docs.influxdata.com/influxdb/v1.8/guides/hardware_sizing/) we decided to go with a single node option. It was installed on CentOS 7 virtual instance with 2 vCPU, 8GB RAM, 40GB Disk. Taking into account that our database wouldn’t be heavily loaded we decided to install Grafana on the same instance.
@@ -243,10 +237,7 @@ Here is the [link](https://github.com/protofire/monitoring/blob/main/grafana-das
 # Armanino monitoring solution
 ## Key concepts
 
-Armanino is running its own blockchain nodes to receive the information that they can rely on from different blockchain networks. Then this information is getting transformed, handled and presented to the end user as a verified source of information backed up by Armanino’s reputation
-
-Since Armanino’s reputation is at stake, we were mainly focused on running a reliable and secure workload. Unlike Protofire, which is running a cross-cloud environment, all the blockchain nodes hosted by Armanino are located on AWS. To comply with Well Architected Framework it was reasonable to use native AWS CloudWatch in addition to AWS Grafana Managed service and AWS ElasticSearch managed service.
-Since all the nodes were hosted on AWS we decided to use AWS Cloudwatch as a storage for all metrics data. Basic AWS CloudWatch metrics do not include any information about instance’s disk usage, so, taking into account that this metric is crucial for blockchain nodes we decided to extend the basic CloudWatch metrics range with the Amazon CloudWatch Agent. To install Amazon CloudWatch Agent on Amazon Linux 2 instances we used the following script:
+Since all the Armanino nodes were hosted on AWS we decided to use AWS Cloudwatch as a storage for all metrics data. Basic AWS CloudWatch metrics do not include any information about instance’s disk usage, so, taking into account that this metric is crucial for blockchain nodes we decided to extend the basic CloudWatch metrics range with the Amazon CloudWatch Agent. To install Amazon CloudWatch Agent on Amazon Linux 2 instances we used the following script:
 
 ```bash
 #!/bin/bash
@@ -254,7 +245,7 @@ sudo yum install amazon-cloudwatch-agent.x86-64
 sudo systemctl enable amazon-cloudwatch-agent.service
 ```
 
-We’ve prepared Amazon Cloudwatch Agent configuration files for each type of node Armanino uses. They will be listed below each in a corresponding section. If you decide to use them, download the configuration files and place them into the `/opt/aws/amazon-cloudwatch-agent/etc/` directory. After that use the following commands to restart the Amazon CloudWatch Agent:
+We’ve prepared Amazon Cloudwatch Agent configuration files to gather system metrics. They will be listed below each in a corresponding section. If you decide to use them, download the configuration files and place them into the `/opt/aws/amazon-cloudwatch-agent/etc/` directory. After that use the following commands to restart the Amazon CloudWatch Agent:
 
 ```bash
 sudo systemctl restart amazon-cloudwatch-agent.service
