@@ -79,6 +79,7 @@ The basic configuration file also contains InfluxDB database credentials. So if 
 After these steps you’ll be gathering system metrics, but not the blockchain-specific ones. In the article sections below you will find code examples for each particular Blockchain project we are working on. Unless stated otherwise you should put these configuration files in `telegraf/telegraf.d/` directory. Also you will find the open-sourced Grafana dashboards that you can reuse. It is highly recommended to leave the `hostname` parameters in Telegraf configuration files as is because provided Grafana dashboards depend on these tags. After putting new configuration files do not forget to restart Telegraf to apply all the changes in configuration files
 
 ## Meter passport relayer project
+![Meter network](https://raw.githubusercontent.com/protofire/monitoring/main/img/meter.png)
 ### Description
 
 Meter Passport is essentially an implementation of ChainSafe Chainbridge which allows transferring ERC20 tokens between networks. Protofire participates in Meter Passport as a relayer - basically an oracle that monitors transfer events on all the preconfigured networks (currently - Meter, ETH and Binance Smart Chain) and approves the assets transfer accordingly. Also Protofire runs its own validator node on the Meter network
@@ -126,6 +127,7 @@ In addition the relayer’s Telegraf agent will gather logs from the container w
 The resulting Grafana dashboard for this project can be found [here](https://github.com/protofire/monitoring/blob/main/grafana-dashboards-influxdb/meter-passport-relayer-project.json)
 
 ## Avalanche-Ethereum Bridge project
+<img src="https://raw.githubusercontent.com/protofire/monitoring/main/img/avalanche.png" width="200" height="200"></br>
 ### Description
 
 Avalanche bridge is another implementation of ChainSafe Chanibridge that connects Avalanche C-Chain and Ethereum Mainnet. For this project we are running four instances on Google Cloud Platform - 2 Ethereum nodes (OpenEthereum and Geth), Avalanche node and the relayer instance.
@@ -180,6 +182,7 @@ After downloading the file open it and replace the following template variables:
 The resulting Grafana dashboard for this project can be found [here](https://github.com/protofire/monitoring/blob/main/grafana-dashboards-influxdb/ethereum-avalanche-relayer-project.json) 
 
 ## Secret Network project
+<img src="https://raw.githubusercontent.com/protofire/monitoring/main/img/secret.png" width="250" height="100"></br>
 ### Description
 
 Secret Network is an open source blockchain platform that provides a security layer for the blockchain networks. It allows end users to interact securely with encrypted smart contracts bringing privacy in the blockchain world. We host a Secret Network validator on the MS Azure cloud (as this is the only cloud that supports SGX modules now)
@@ -204,6 +207,7 @@ Make sure you’ve replaced the `OPERATOR_ADDRESS` template variable in this con
 The corresponding Grafana dashboard can be downloaded [here](https://github.com/protofire/monitoring/blob/main/grafana-dashboards-influxdb/secret-network-project.json)
 
 ## xDAI-Ethereum Bridge project
+![xDAI network](https://raw.githubusercontent.com/protofire/monitoring/main/img/xdai.png)
 ### Description
 
 Unlike Avalanche and Meter, xDAI network is using another implementation of bridge technologies, the POA TokenBridge. The xDAI implementation of POA TokenBridge connects xDAI and Ethereum Mainnet and allows transferring DAI tokens from Mainnet to xDAI coins on the xDAI network. We run the relayer and the validator instance on the xDAI network
@@ -298,6 +302,7 @@ Also we are ingesting logs into Elasticsearch and transforming them to receive t
 - Error-level messages
 
 ## Bitcoin node
+![Bitcoin network](https://raw.githubusercontent.com/protofire/monitoring/main/img/bitcoin.png)
 ### Monitoring implementation
 
 Amazon CloudWatch Agent configuration file we used for Bitcoin node can be downloaded with:
@@ -316,6 +321,7 @@ The first category is receiving all the logs with `UpdateTip` text. Logstash par
 The second category is all the other logs that are simply passed to the ElasticSearch and then checked against predefined rules to discover the error messages if there are such
 
 ## Ethereum node
+<img src="https://raw.githubusercontent.com/protofire/monitoring/main/img/ethereum.png" width="130" height="200"></br>
 ### Monitoring implementation
 
 Amazon CloudWatch Agent configuration file we used for Ethereum node can be downloaded with:
@@ -344,6 +350,7 @@ The `~/elasticsearch/` directory content for ethereum nodes can be found [here](
 We are running Teku client as the ETH2 client. Logstash ensures that the logs were written by Teku and then parses the configuration file. It fetches the block number and updates log lines by searching for the `Head slot` keyword and extracting the block number as an integer value. All the other logs are ingesting in the Elasticsearch as is with fields like `log_level` and `time` being parsed already, so we are able to configure the necessary monitors in Kibana
 
 ## Binance Chain node
+![Binance network](https://raw.githubusercontent.com/protofire/monitoring/main/img/binance.png)
 ### Monitoring implementation
 
 Amazon CloudWatch Agent configuration file we used for the Binance Chain node can be downloaded with:
@@ -359,6 +366,7 @@ The `~/elasticsearch/` directory content for Binance nodes can be found [here](h
 Logstash  fetches the block number and updates log lines by searching for the `Executed block` keyword and extracting the block number as an integer value. All the other logs are ingesting in the Elasticsearch as is with fields like `log_level` and `time` being parsed already, so we are able to configure the necessary monitors at the Kibana
 
 ## Chainlink node
+<img src="https://raw.githubusercontent.com/protofire/monitoring/main/img/chainlink.png" width="200" height="70"></br>
 ### Monitoring implementation
 
 Amazon CloudWatch Agent configuration file we used for Chainlink node can be downloaded with:
@@ -374,6 +382,7 @@ The `~/elasticsearch/` directory content for Chainlink nodes can be found [here]
 Chainlink runs in a docker container. Logstash checks system logs, greps the docker logs and parses the log line. It splits the fetched log into two categories - those that contain the block number and all the others. To grep the block number logstash searches for `blockNumber` keyword and extracts the block number as an integer value.
 
 ## Avalanche node
+<img src="https://raw.githubusercontent.com/protofire/monitoring/main/img/avalanche.png" width="200" height="200"></br>
 ### Monitoring implementation
 
 Amazon CloudWatch Agent configuration file we used for Avalanche node can be downloaded with:
@@ -391,6 +400,7 @@ Avalanche is not writing the block number information into the logs. To get this
 All the other logs are parsed for the date-time fields and loaded into Elasticsearch
 
 ## Tron node
+<img src="https://raw.githubusercontent.com/protofire/monitoring/main/img/tron.png" width="200" height="200"></br>
 ### Monitoring implementation
 
 Amazon CloudWatch Agent configuration file we used for Tron node can be downloaded with:
